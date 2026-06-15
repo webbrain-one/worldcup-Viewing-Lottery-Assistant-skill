@@ -1,11 +1,12 @@
 # World Cup Viewing & Lottery Assistant Skill
 
-这个skill写给那些想看世界杯，有喜欢的球队和球星，却对其他信息一知半解的朋友，观赛时全靠解说来补场内外信息，想买点体彩吧也是纯凭感觉，没时间没精力去逐个研究。
+把一场世界杯比赛，变成一份可核验、可浏览、可执行的中文赛前报告。
 
-这是一个面向 AI Agent 的可迁移 skill 包，它会围绕一场指定比赛，主动整理球队、赛程、阵容、球员资料、历史交锋、赔率变化、战术倾向和风险因素，生成一份独立 HTML 报告：既能当观赛指南，也能作为固定预算下的体育彩票参考方案。
+这是一个面向 AI Agent 的可迁移 skill 包，不是 Codex 专属扩展。它采用通用的 `SKILL.md + references + assets` 结构：只要你的 AI 工具支持 Agent Skills、规则文件、项目指令、斜杠命令或自定义上下文，就可以安装、导入或改造成自己的赛前分析助手。
 
-它采用通用的 `SKILL.md + references + assets` 结构：只要你的 AI 工具支持 Agent Skills、规则文件、项目指令、斜杠命令或自定义上下文，就可以安装、导入或改造成自己的赛前分析助手。
+它会围绕一场指定比赛，主动整理球队、赛程、阵容、球员资料、历史交锋、赔率变化、战术倾向、裁判判罚和比赛环境，生成一份适合手机阅读的中文 PDF：既能当观赛指南，也能作为固定预算下的体育彩票参考方案。
 
+![示例报告预览](docs/report-preview.svg)
 
 ## 完整案例：巴西 vs 摩洛哥
 
@@ -18,27 +19,6 @@
 ![巴西 vs 摩洛哥赛前分析报告第 3 部分](docs/cases/brazil-vs-morocco/report-03.png)
 ![巴西 vs 摩洛哥赛前分析报告第 4 部分](docs/cases/brazil-vs-morocco/report-04.png)
 ![巴西 vs 摩洛哥赛前分析报告第 5 部分](docs/cases/brazil-vs-morocco/report-05.png)
-
-
-## 它能帮你做什么
-
-- 生成中文 HTML 赛前报告，结构适合直接阅读、分享和复盘。
-- 汇总双方球队背景、世界杯历史、分组形势、比赛时间、场馆信息和重要看点。
-- 整理完整名单、教练组、球员中文名、英文名、年龄、身高、体重、号码、俱乐部、人民币身价和球员照片。
-- 为每名球员生成可点击球员卡，支持首发与替补完整查看。
-- 预测首发阵容和战术方向，并明确标注哪些是已核验事实，哪些是赛前推断。
-- 解释胜平负、让球、大小球、比分等常见玩法和赔率含义。
-- 在固定预算内生成娱乐性购彩方案，例如默认 `100 元`、`每注 2 元` 的组合分配。
-- 输出来源列表，要求关键事实可追溯，降低“凭感觉判断”的比例。
-
-## 适合谁使用
-
-- 想在世界杯开赛前快速了解一场比赛全貌的球迷。
-- 关注巴西、阿根廷、葡萄牙等强队，但不熟悉阵容和对手信息的人。
-- 想把海外赔率、球队实力、战术风险和中国体育彩票执行规则放在同一份报告里对照的人。
-- 想为赛前分析建立一个稳定流程，而不是每场比赛临时从多个网页拼信息的人。
-- 想把同一套赛前分析方法带到 Claude Code、Codex、Copilot、Cursor、Gemini CLI 或其他 AI Agent 工具中的用户。
-
 
 ## 适用工具
 
@@ -56,6 +36,25 @@
 
 核心原则很简单：这个 skill 的价值不依赖某个客户端，而在于一套可复用的赛前分析流程、证据规则、报告结构和视觉参考。
 
+## 它能帮你做什么
+
+- 生成适合手机阅读、分享和复盘的中文 PDF 赛前报告。
+- 汇总双方球队背景、世界杯历史、分组形势、比赛时间、场馆信息和重要看点。
+- 整理完整名单、教练组、球员中文名、英文名、年龄、身高、体重、号码、俱乐部、人民币身价和球员照片。
+- 使用双队并排、按位置分组的紧凑名单，完整展示每名首发与替补球员。
+- 使用上下半场合并战术板展示双方预计首发，并明确标注哪些是已核验事实，哪些是赛前推断。
+- 分析本届赛事裁判判罚基线、当值裁判、天气、湿度、开球时间和场地环境对比分的影响。
+- 解释胜平负、让球、大小球、比分等常见玩法和赔率含义。
+- 在固定预算内生成选择更少、方向更集中的高波动娱乐性购彩方案，并提供最低固定奖金阈值与取消条件。
+- 输出来源列表，要求关键事实可追溯，降低“凭感觉判断”的比例。
+
+## 适合谁使用
+
+- 想在世界杯开赛前快速了解一场比赛全貌的球迷。
+- 关注巴西、阿根廷、葡萄牙等强队，但不熟悉阵容和对手信息的人。
+- 想把海外赔率、球队实力、战术风险和中国体育彩票执行规则放在同一份报告里对照的人。
+- 想为赛前分析建立一个稳定流程，而不是每场比赛临时从多个网页拼信息的人。
+- 想把同一套赛前分析方法带到 Claude Code、Codex、Copilot、Cursor、Gemini CLI 或其他 AI Agent 工具中的用户。
 
 ## 快速开始
 
@@ -97,6 +96,8 @@ bash scripts/install.sh
 ```text
 skills/worldcup-match-report/SKILL.md
 skills/worldcup-match-report/references/report-spec.md
+skills/worldcup-match-report/references/betting-model.md
+skills/worldcup-match-report/scripts/render_pdf.py
 skills/worldcup-match-report/assets/
 ```
 
@@ -116,10 +117,11 @@ output/worldcup-betting-assistant/
 
 仓库中包含以下示例报告：
 
+- [阿根廷 vs 阿尔及利亚移动端 PDF 范例](examples/argentina-vs-algeria-2026-06-17.pdf)
 - [巴西 vs 摩洛哥完整 HTML 案例](examples/brazil-vs-morocco-2026-06-14.html)
 - [阿根廷 vs 阿尔及利亚示例 HTML](examples/argentina-vs-algeria-2026-06-17.html)
 
-你可以直接在浏览器打开这些文件，查看最终报告的版式、球员卡、战术板、概率解释和购彩方案模块。
+建议优先查看 PDF 范例，了解新版技能的移动端双列名单、合并战术板、裁判与环境影响分析，以及靠前展示的集中购彩方案。
 
 ## 仓库结构
 
@@ -136,8 +138,11 @@ output/worldcup-betting-assistant/
 │       ├── SKILL.md
 │       ├── agents/openai.yaml
 │       ├── references/report-spec.md
-│       └── assets/known-good-brazil-vs-morocco-2026-06-14.html
+│       ├── references/betting-model.md
+│       ├── scripts/render_pdf.py
+│       └── assets/
 ├── examples/
+│   ├── argentina-vs-algeria-2026-06-17.pdf
 │   ├── brazil-vs-morocco-2026-06-14.html
 │   └── argentina-vs-algeria-2026-06-17.html
 └── docs/
@@ -153,4 +158,4 @@ output/worldcup-betting-assistant/
 
 ## English Summary
 
-World Cup Viewing & Lottery Assistant Skill is a portable AI Agent Skill package for generating source-backed Chinese HTML match previews. It combines viewing guidance, squad research, player cards, tactical notes, odds explanation, risk flags, and a fixed-budget sports lottery plan. The package follows the `SKILL.md` pattern and can be used with Agent Skills hosts such as GitHub Copilot, Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Amp, Goose, Junie, OpenCode, Windsurf, Continue, and Cline, or adapted into rules and custom instructions for other AI agent tools.
+World Cup Viewing & Lottery Assistant Skill is a portable AI Agent Skill package for generating source-backed, phone-readable Chinese PDF match previews. It combines viewing guidance, parallel full-squad lists, a combined tactical pitch, referee and environment effects, odds explanation, risk flags, and a concentrated fixed-budget sports lottery plan. The package follows the `SKILL.md` pattern and can be used with Agent Skills hosts such as GitHub Copilot, Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Amp, Goose, Junie, OpenCode, Windsurf, Continue, and Cline, or adapted into rules and custom instructions for other AI agent tools.
