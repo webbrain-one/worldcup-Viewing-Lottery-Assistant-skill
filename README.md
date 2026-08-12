@@ -1,3 +1,5 @@
+
+
 # World Cup Viewing & Lottery Assistant Skill
 
 把一场世界杯比赛，变成一份可核验、可浏览、可执行的中文赛前报告。
@@ -32,7 +34,7 @@
 | Cursor | 使用 `gh skill` 支持的 Agent Skills 流程；也可以把 `SKILL.md` 和 `references/report-spec.md` 改成 Cursor Rules。 |
 | Gemini CLI | 使用 `gh skill` 支持的 Agent Skills 流程；也可以把核心说明作为 Gemini 项目指令。 |
 | Antigravity、Amp、Goose、Junie、OpenCode、Windsurf、Continue、Cline 等 | 优先尝试 GitHub CLI `gh skill` 支持的宿主参数；如果本机版本尚未覆盖，就按手动规则包迁移。 |
-| Aider、Roo Code、Zed 以及其他支持规则文件或自定义上下文的工具 | 复制 `SKILL.md`、`references/report-spec.md` 和 `assets/`，作为项目规则、agent 指令或自定义命令使用。 |
+| Aider、Roo Code、Zed 以及其他支持规则文件或自定义上下文的工具 | 复制 `SKILL.md`、`references/report-spec.md`、`references/betting-model.md`、`scripts/render_pdf.py` 和 `assets/`，作为项目规则、agent 指令或自定义命令使用。 |
 
 核心原则很简单：这个 skill 的价值不依赖某个客户端，而在于一套可复用的赛前分析流程、证据规则、报告结构和视觉参考。
 
